@@ -1,0 +1,10 @@
+.backup/
+.data/
+.playwright-cli/
+exports/
+node_modules/
+.vercel/
+.env*
+.DS_Store
+tests/
+server.js

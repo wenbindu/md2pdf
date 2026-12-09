@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>md2pdf · Markdown to PDF</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+  <main class="landing">
+    <header>
+      <h1>Markdown to <i>PDF</i></h1>
+      <div class="actions">
+        <label class="upload">Import Markdown<input id="file" type="file" accept=".md,.markdown" aria-describedby="import-hint"></label>
+        <button id="paste">Paste</button>
+        <small id="import-hint">Drop one Markdown file here, or paste text.</small>
+      </div>
+    </header>
+    <div class="workspace" id="workspace" hidden>
+      <textarea id="source" aria-label="Markdown text" placeholder="Write or paste Markdown, or drop a .md file here…" spellcheck="false"></textarea>
+      <section id="proof" aria-label="PDF preview" hidden>
+        <iframe id="frame" title="PDF preview" hidden></iframe>
+      </section>
+    </div>
+    <p id="status" role="status"></p>
+  </main>
+  <script type="module" src="/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+:root { color-scheme: light; font: 16px/1.5 Inter, system-ui, sans-serif; color: #25382e; background: #faf9f6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 84rem; margin: auto; padding: clamp(1rem, 4vw, 3.5rem); }
+header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+header { justify-content: space-between; margin-bottom: 1.15rem; }
+h1 { margin: 0; font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.2 Georgia, serif; letter-spacing: -.045em; }
+h1 i { color: #46705a; }
+button, .upload { font: inherit; font-size: .9rem; color: inherit; background: transparent; border: 1px solid #cbd2c9; border-radius: 5px; padding: .45rem .8rem; cursor: pointer; }
+.upload { position: relative; }
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#import-hint { display: none; }
+.landing { min-height: 100svh; max-width: 36rem; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem; }
+.landing header { display: block; margin: 0; }
+.landing .actions { position: relative; justify-content: center; margin-top: 1rem; padding: 3rem 1rem; border: 1px dashed #96aa9d; border-radius: 9px; background: #fffefa; }
+.landing .upload { position: static; background: #294c3c; border-color: #294c3c; color: white; }
+.landing #paste { position: relative; z-index: 1; }
+.landing #import-hint { display: block; flex-basis: 100%; text-align: center; color: #506055; }
+:focus-visible, .upload:focus-within { outline: 2px solid #42715b; outline-offset: 2px; }
+.workspace { display: grid; gap: 1rem; }
+.workspace:has(#proof:not([hidden])) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+textarea, #proof { min-height: 62vh; border: 1px solid #d6dbd3; border-radius: 6px; background: white; }
+textarea { width: 100%; resize: vertical; padding: clamp(1rem, 2.5vw, 2rem); font: 1rem/1.7 ui-monospace, monospace; color: #24332a; }
+#proof { overflow: hidden; background: #eff1ec; }
+iframe { display: block; width: 100%; height: 100%; min-height: 62vh; border: 0; }
+[hidden] { display: none; }
+#status { min-height: 1.5em; margin: .6rem 0; font-size: .88rem; color: #506055; }
+@media (max-width: 740px) {
+  .workspace:has(#proof:not([hidden])) { grid-template-columns: 1fr; }
+  textarea { min-height: 35vh; }
+}
