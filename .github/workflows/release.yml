@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Convert a sample Markdown document
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { md2pdf } from "./pdf.js";
+          const pdf = await md2pdf("# Release check\n\nHello from md2pdf.");
+          assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+          JS
+
+  release:
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: v1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Package the tested commit
+        run: git archive --format=zip --prefix="md2pdf-$TAG/" --output="md2pdf-$TAG.zip" "$GITHUB_SHA"
+      - name: Publish tag and ZIP on GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            test "$(git rev-list -1 "refs/tags/$TAG")" = "$GITHUB_SHA" || { echo "Tag $TAG belongs to another commit"; exit 1; }
+          fi
+          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == false ]]; then exit 0; fi
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --draft --title "md2pdf $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" "md2pdf-$TAG.zip" --clobber
+          gh release edit "$TAG" --draft=false

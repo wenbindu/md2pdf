@@ -29,3 +29,9 @@ The CLI prints the production URL. Vercel serves the page from `public/`. The No
 ```sh
 curl --fail -F 'file=@notes.md' http://127.0.0.1:4174/api/v1/pdf -o notes.pdf
 ```
+
+## GitHub releases
+
+Each push to `main` runs the tests and converts a sample Markdown document to PDF. If both checks pass, GitHub Actions tags the tested commit and publishes a ZIP under **Releases → Assets**. The tag uses the workflow run number, so run 1 produces `v1.0.1` and `md2pdf-v1.0.1.zip`. Re-running the same workflow run reuses its tag.
+
+Unzip the package and follow **Run locally** above. The workflow uses GitHub’s built-in token. Vercel production deployment is configured separately.
